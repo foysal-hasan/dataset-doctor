@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dataset doctor</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="doctor.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<header>
+  <a class="home" href="/" aria-label="All products">◂</a><strong>Dataset doctor</strong>
+  <nav aria-label="Main"><a href="#datasets">Datasets</a></nav>
+  <div class="who" id="who"></div>
+</header>
+<p id="message" role="status" aria-live="polite"></p>
+<main id="datasets-view" class="page" hidden>
+  <h1>Check your training data before it trains your model</h1>
+  <p>For text classification: one text and one label in each row. The rows are stored until you delete the dataset.</p>
+  <form id="upload" class="stack">
+    <label>CSV or JSONL file, up to 5 MB and 20,000 rows <input name="file" type="file" accept=".csv,.jsonl,.ndjson" required></label>
+    <div class="fields">
+      <label>Text column <input name="text" value="text" maxlength="200" required></label>
+      <label>Label column <input name="label" value="label" maxlength="200" required></label>
+      <label>Split column, optional <input name="split" maxlength="200" placeholder="split"></label>
+      <label>Near duplicates are at least this similar <input name="threshold" type="number" min="0.5" max="0.99" step="0.01" value="0.9" required></label>
+    </div>
+    <div class="row"><button class="main">Check dataset</button><button id="sample" type="button">Use an example</button></div>
+  </form>
+  <section class="block">
+    <h2>Datasets</h2>
+    <div class="scroll"><table><thead><tr><th scope="col">Dataset</th><th scope="col">Rows</th><th scope="col">Status</th><th scope="col">Added</th></tr></thead><tbody id="dataset-list"></tbody></table></div>
+    <div class="row"><button id="older" type="button" hidden>Show older</button></div>
+  </section>
+</main>
+<main id="dataset-view" class="page wide" hidden></main>
+</body>
+</html>
